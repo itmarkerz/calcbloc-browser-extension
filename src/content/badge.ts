@@ -132,17 +132,19 @@ export class Badge {
   }
 
   /**
-   * Limits and key problems. Without a key, a used-up daily allowance (50 a day per internet address) becomes the
+   * Limits and key problems. Without a key, a used-up daily allowance (per internet address) becomes the
    * "add your free API key" prompt: click opens the settings, where the key goes. With a key it just says so.
+   * dailyLimit is the figure the API reported in X-RateLimit-Limit; no keyless figure is typed in here.
    */
-  limit(kind: "daily_limit" | "api_key_required" | "invalid_key", hasKey: boolean) {
+  limit(kind: "daily_limit" | "api_key_required" | "invalid_key", hasKey: boolean, dailyLimit?: number) {
+    const allowance = dailyLimit ? ` (${dailyLimit.toLocaleString("en-US")} requests a day)` : "";
     const askForKey = kind === "api_key_required" || (kind === "daily_limit" && !hasKey);
     const text = kind === "invalid_key" ? "Take-home: check your API key" : askForKey ? "Take-home: add your free API key" : "Take-home: daily limit reached";
     const title =
       kind === "invalid_key"
         ? "CalcBloc did not accept your API key. Click to open the settings and check it."
         : askForKey
-          ? "Today's 50 free estimates without a key are used up. Click to open the settings and paste a free CalcBloc API key (5,000 estimates a day) from calcbloc.com/developers/keys."
+          ? `Today's free estimates without a key${allowance} are used up. Click to open the settings and paste a free CalcBloc API key (email only, 5,000 estimates a day) from calcbloc.com/developers/keys.`
           : "Your API key's 5,000 estimates for today are used up; estimates resume after midnight UTC.";
     this.set(text, title, "warn");
     this.host.setAttribute("data-state", kind);

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ANONYMOUS, WITH_KEY, applyServerHeaders, block, check, emptyState, record } from "../src/background/limiter";
+import { ANONYMOUS, WITH_KEY, applyServerHeaders, block, check, dailyLimit, emptyState, record } from "../src/background/limiter";
 import { planFor, currencyFits } from "../src/content/plan";
 import { netSalaryUrl, parseError, parseEstimate, requestKey } from "../src/shared/api";
 import { appLink, calculatorLink, PREFILL, safeCalcblocUrl, settingsParams } from "../src/shared/calculator-links";
@@ -198,18 +198,31 @@ describe("rate limiter", () => {
     expect(check(s, t0 + 61_000, ANONYMOUS).ok).toBe(true);
     expect(check(s, t0 + 10, WITH_KEY).ok).toBe(true);
   });
-  it("stops at 50 a day and resets at midnight UTC", () => {
+  it("stops at the daily limit and resets at midnight UTC", () => {
     let s = emptyState();
-    for (let i = 0; i < 50; i++) s = record(s, t0 + i * 61_000);
-    const c = check(s, t0 + 50 * 61_000, ANONYMOUS);
+    for (let i = 0; i < ANONYMOUS.perDay; i++) s = record(s, t0 + i * 61_000);
+    const c = check(s, t0 + ANONYMOUS.perDay * 61_000, ANONYMOUS);
     expect(c).toMatchObject({ ok: false, daily: true });
     expect(check(s, Date.parse("2026-11-12T00:00:01Z"), ANONYMOUS).ok).toBe(true);
   });
+  it("uses the daily limit the API reports in X-RateLimit-Limit, not a typed-in figure", () => {
+    let s = applyServerHeaders(emptyState(), t0, "299", "3600", "300");
+    expect(s.dayLimit).toBe(300);
+    expect(dailyLimit(s, ANONYMOUS)).toBe(300);
+    for (let i = 0; i < 299; i++) s = record(s, t0 + 1000 + i * 61_000);
+    expect(check(s, t0 + 1000 + 299 * 61_000, ANONYMOUS)).toMatchObject({ ok: false, daily: true });
+    // a lower reported limit wins over the starting assumption
+    const low = applyServerHeaders(emptyState(), t0, "10", "3600", "20");
+    expect(dailyLimit(low, ANONYMOUS)).toBe(20);
+    expect(check(low, t0 + 120_000, ANONYMOUS)).toMatchObject({ ok: true });
+    // no header: the starting assumption
+    expect(dailyLimit(applyServerHeaders(emptyState(), t0, null, null, null), ANONYMOUS)).toBe(ANONYMOUS.perDay);
+  });
   it("follows the server's headers and 429s", () => {
-    let s = applyServerHeaders(emptyState(), t0, "0", "3600", "50");
+    let s = applyServerHeaders(emptyState(), t0, "0", "3600", "300");
     expect(check(s, t0 + 1000, ANONYMOUS)).toMatchObject({ ok: false, daily: true });
-    s = applyServerHeaders(emptyState(), t0, "10", "3600", "50");
-    expect(s.day.count).toBe(40);
+    s = applyServerHeaders(emptyState(), t0, "10", "3600", "300");
+    expect(s.day.count).toBe(290);
     s = block(emptyState(), t0, 30_000, false);
     expect(check(s, t0 + 1000, ANONYMOUS)).toMatchObject({ ok: false, daily: false });
     expect(check(s, t0 + 31_000, ANONYMOUS).ok).toBe(true);

@@ -2,7 +2,7 @@
  * End-to-end check: loads the unpacked Chrome build (dist/chrome) into Chromium, opens fixture pages that
  * mimic each supported job site (served from the local fixture server on port 3103 under the real host names,
  * through route interception) and checks the badges. The CalcBloc API is mocked with route interception; nothing reaches the live API.
- * The extension works without a key (50 estimates a day per internet address); when that runs out the badges and the
+ * The extension works without a key (the API's free daily allowance per internet address); when that runs out the badges and the
  * options page ask for a free API key, and with a key every request carries it.
  *
  * Screenshots go to $SCREENSHOT_DIR (default test-results/screenshots).
@@ -50,7 +50,7 @@ function mockApi(route: Route) {
   if (mode === "daily-limit") {
     return route.fulfill({
       status: 429,
-      headers: { ...cors, "Retry-After": "40000", "X-RateLimit-Limit": route.request().headers()["x-api-key"] ? "5000" : "50", "X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "40000" },
+      headers: { ...cors, "Retry-After": "40000", "X-RateLimit-Limit": route.request().headers()["x-api-key"] ? "5000" : "300", "X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "40000" },
       body: JSON.stringify({ error: { code: "rate_limited", message: "Daily limit reached", docs: "https://calcbloc.com/developers" } }),
     });
   }

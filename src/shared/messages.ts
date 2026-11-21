@@ -12,6 +12,8 @@ export interface Usage {
   hasKey: boolean;
   usedToday: number;
   perDay: number;
+  /** The daily limit as the API reported it (X-RateLimit-Limit); undefined until a response has carried it. */
+  reportedPerDay?: number;
   cachedEstimates: number;
   /** No key and today's anonymous allowance is used up (or the API said so): time to suggest a free key. */
   limitReached: boolean;

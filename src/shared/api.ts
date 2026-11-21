@@ -41,7 +41,7 @@ export type ErrorCode =
 
 export type EstimateResult =
   | { ok: true; estimate: Estimate; cached?: boolean }
-  | { ok: false; error: ErrorCode; message: string; retryAfterMs?: number; docs?: string };
+  | { ok: false; error: ErrorCode; message: string; retryAfterMs?: number; docs?: string; dailyLimit?: number };
 
 /** Stable cache key: same country, salary and settings give the same key. */
 export function requestKey(r: EstimateRequest): string {

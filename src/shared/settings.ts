@@ -10,7 +10,7 @@ export interface Settings {
   params: Record<string, string | number | boolean>;
   /** Used to turn hourly pay into a yearly salary. */
   hoursPerWeek: number;
-  /** Optional free CalcBloc API key (raises the limit from 50 to 5,000 estimates a day). */
+  /** Optional free CalcBloc API key (raises the daily limit from the keyless allowance to 5,000 estimates a day). */
   apiKey: string;
   /** Master switch. */
   enabled: boolean;
