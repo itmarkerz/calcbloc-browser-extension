@@ -50,14 +50,14 @@ United States (50 states and DC), United Kingdom, Canada, Australia, New Zealand
 
 ## API limits and the optional key
 
-Without a key the CalcBloc API allows 50 requests a day and 5 a minute per IP address. A [free API key](https://calcbloc.com/developers/keys?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) raises that to 5,000 a day and 60 a minute; paste it in the extension's settings. To stay well inside the limits the extension:
+Without a key the CalcBloc API allows 300 requests a day and 20 a minute per internet address (see [calcbloc.com/developers#limits](https://calcbloc.com/developers?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss#limits)). A [free API key](https://calcbloc.com/developers/keys?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) raises that to 5,000 a day and 60 a minute; paste it in the extension's settings. To stay well inside the limits the extension:
 
 - only looks up salaries that come into view,
 - sends one request per distinct salary on a page (two for a range),
 - caches each estimate on the device for 7 days,
-- paces requests to the per-minute limit and follows the API's `X-RateLimit-*` headers and `429` responses.
+- paces requests (at most 5 a minute without a key, 60 with one) and follows the API's `X-RateLimit-*` headers and `429` responses, including the daily limit it reports in `X-RateLimit-Limit`.
 
-When the 50 free estimates without a key are used up, badges change to **"Take-home: add your free API key"**; clicking one opens the settings page, which then shows where to get a [free key](https://calcbloc.com/developers/keys?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) and where to paste it. The extension does not retry until the limit resets or a key is added. With a key, every request carries it in the `X-API-Key` header, and a used-up key limit is shown as "daily limit reached".
+When the free estimates without a key are used up for the day, badges change to **"Take-home: add your free API key"**; clicking one opens the settings page, which then shows where to get a [free key](https://calcbloc.com/developers/keys?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) and where to paste it. The extension does not retry until the limit resets or a key is added. With a key, every request carries it in the `X-API-Key` header, and a used-up key limit is shown as "daily limit reached".
 
 ## Privacy and permissions
 

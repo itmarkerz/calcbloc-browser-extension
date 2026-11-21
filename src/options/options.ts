@@ -207,6 +207,8 @@ async function refreshUsage() {
     $("usage").textContent = `Estimates looked up today: ${u.usedToday} of ${u.perDay.toLocaleString()} ${u.hasKey ? "(with your key)" : "(no key)"}. Cached on this device: ${u.cachedEstimates}.`;
     // Out of free estimates without a key: ask for the free key, next to the field it goes in.
     $("key-needed").hidden = !u.limitReached;
+    // The keyless daily figure as the API reported it (X-RateLimit-Limit), never typed in here.
+    $("key-needed-limit").textContent = !u.hasKey && u.reportedPerDay ? ` (${u.reportedPerDay.toLocaleString("en-US")} requests a day)` : "";
   } catch {
     $("usage").textContent = "";
   }

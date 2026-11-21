@@ -31,7 +31,7 @@ The request does **not** contain the address of the page, the job title, the emp
 
 About once a week the extension also downloads the public list of supported countries from `https://calcbloc.com/api/v1/countries`. That request contains nothing about you.
 
-Like any website, calcbloc.com receives your IP address with each request. CalcBloc uses it only to apply the free usage limit (50 estimates a day without a key) and to keep the service running. See the [calcbloc.com privacy policy](https://calcbloc.com/privacy?utm_source=calcbloc-browser-extension&utm_medium=docs&utm_campaign=itmarkerz-oss).
+Like any website, calcbloc.com receives your IP address with each request. CalcBloc uses it only to apply the free usage limit (300 estimates a day and 20 a minute without a key) and to keep the service running. See the [calcbloc.com privacy policy](https://calcbloc.com/privacy?utm_source=calcbloc-browser-extension&utm_medium=docs&utm_campaign=itmarkerz-oss).
 
 ## What is stored, and where
 

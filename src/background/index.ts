@@ -8,7 +8,7 @@ import { API_BASE, netSalaryUrl, parseError, parseEstimate, requestKey, type Est
 import { BUNDLED_COUNTRIES, normalizeCountries, type ApiCountry, type CountryInfo } from "../shared/countries";
 import type { Message, Usage } from "../shared/messages";
 import { loadSettings, SETTINGS_KEY } from "../shared/settings";
-import { ANONYMOUS, WITH_KEY, applyServerHeaders, block, check, emptyState, record, type LimiterState } from "./limiter";
+import { ANONYMOUS, WITH_KEY, applyServerHeaders, block, check, dailyLimit, emptyState, record, type LimiterState } from "./limiter";
 
 const api = ext();
 
@@ -55,12 +55,12 @@ async function getLimiter(): Promise<LimiterState> {
 }
 
 /** Reserves one request slot, or says how long to wait. */
-async function reserve(hasKey: boolean): Promise<{ ok: true } | { ok: false; retryAfterMs: number; daily: boolean }> {
+async function reserve(hasKey: boolean): Promise<{ ok: true } | { ok: false; retryAfterMs: number; daily: boolean; dayLimit?: number }> {
   return serial(async () => {
     const now = Date.now();
     const state = await getLimiter();
     const c = check(state, now, hasKey ? WITH_KEY : ANONYMOUS);
-    if (!c.ok) return c;
+    if (!c.ok) return { ...c, dayLimit: state.dayLimit };
     await api.storage.local.set({ [LIMITER_KEY]: record(state, now) });
     return { ok: true as const };
   });
@@ -107,6 +107,7 @@ async function fetchEstimate(req: EstimateRequest, key: string): Promise<Estimat
       error: slot.daily ? "daily_limit" : "rate_limited",
       message: slot.daily ? "Today's free estimates are used up." : "Waiting to stay within the API's per-minute limit.",
       retryAfterMs: slot.retryAfterMs,
+      ...(slot.daily && slot.dayLimit ? { dailyLimit: slot.dayLimit } : {}),
     };
   }
   let res: Response;
@@ -130,6 +131,8 @@ async function fetchEstimate(req: EstimateRequest, key: string): Promise<Estimat
     return { ok: true, estimate: e };
   }
   const err = parseError(res.status, body, h.get("Retry-After"));
+  const reported = Number(h.get("X-RateLimit-Limit"));
+  if (!err.ok && err.error === "daily_limit" && Number.isInteger(reported) && reported > 0) err.dailyLimit = reported;
   if (!err.ok && (err.error === "rate_limited" || err.error === "daily_limit") && err.retryAfterMs) {
     const wait = err.retryAfterMs;
     const daily = err.error === "daily_limit";
@@ -172,12 +175,14 @@ async function usage(): Promise<Usage> {
   const limits = settings.apiKey ? WITH_KEY : ANONYMOUS;
   const usedToday = state.day.date === today ? state.day.count : 0;
   const blockedForToday = state.blockedDaily && state.blockedUntil > Date.now();
+  const perDay = dailyLimit(state, limits);
   return {
     hasKey: Boolean(settings.apiKey),
     usedToday,
-    perDay: limits.perDay,
+    perDay,
+    reportedPerDay: state.dayLimit,
     cachedEstimates: Object.values(cache).filter((c) => c.e).length,
-    limitReached: !settings.apiKey && (blockedForToday || usedToday >= limits.perDay),
+    limitReached: !settings.apiKey && (blockedForToday || usedToday >= perDay),
   };
 }
 
