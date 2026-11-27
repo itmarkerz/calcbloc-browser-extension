@@ -1,6 +1,6 @@
 {
  "source": "https://calcbloc.com/api/v1/countries",
- "savedAt": "2026-11-13",
+ "savedAt": "2026-11-27",
  "countries": [
   {
    "code": "ukraine",
@@ -398,6 +398,16 @@
         "resident",
         "nonResident"
        ],
+       "labels": {
+        "citizen": "Citizen or PR (3rd year on)",
+        "resident": "Foreigner, tax resident",
+        "nonResident": "Non-resident for tax"
+       },
+       "aliases": {
+        "citizen_or_pr_(3rd_year_on)": "citizen",
+        "foreigner,_tax_resident": "resident",
+        "non_resident_for_tax": "nonResident"
+       },
        "default": "citizen",
        "description": "citizen (citizen or PR from the 3rd year: CPF applies), resident (foreigner resident for tax) or nonResident."
       },
@@ -594,6 +604,50 @@
         "ml",
         "mc"
        ],
+       "labels": {
+        "al": "Álava",
+        "an": "Andalucía",
+        "ar": "Aragón",
+        "as": "Asturias",
+        "bi": "Bizkaia",
+        "cn": "Canarias",
+        "cb": "Cantabria",
+        "cl": "Castilla y León",
+        "cm": "Castilla-La Mancha",
+        "ct": "Cataluña",
+        "ce": "Ceuta",
+        "md": "Comunidad de Madrid",
+        "vc": "Comunitat Valenciana",
+        "ex": "Extremadura",
+        "ga": "Galicia",
+        "gi": "Gipuzkoa",
+        "ib": "Illes Balears",
+        "ri": "La Rioja",
+        "ml": "Melilla",
+        "mc": "Región de Murcia"
+       },
+       "aliases": {
+        "alava": "al",
+        "andalucia": "an",
+        "aragon": "ar",
+        "asturias": "as",
+        "bizkaia": "bi",
+        "canarias": "cn",
+        "cantabria": "cb",
+        "castilla_y_leon": "cl",
+        "castilla_la_mancha": "cm",
+        "cataluna": "ct",
+        "ceuta": "ce",
+        "comunidad_de_madrid": "md",
+        "comunitat_valenciana": "vc",
+        "extremadura": "ex",
+        "galicia": "ga",
+        "gipuzkoa": "gi",
+        "illes_balears": "ib",
+        "la_rioja": "ri",
+        "melilla": "ml",
+        "region_de_murcia": "mc"
+       },
        "default": "md",
        "description": "Autonomous community code (e.g. md, ct, an) or Basque territory (bi, gi, al); Navarra is not in the calculation engine yet. Default md."
       },
@@ -605,6 +659,14 @@
         "14",
         "12"
        ],
+       "labels": {
+        "12": "12 (prorated)",
+        "14": "14 (2 extra payments)"
+       },
+       "aliases": {
+        "12_(prorated)": "12",
+        "14_(2_extra_payments)": "14"
+       },
        "default": "14",
        "description": "Payments a year: 14 (two extra payments) or 12."
       },
@@ -616,6 +678,14 @@
         "permanent",
         "temporary"
        ],
+       "labels": {
+        "permanent": "Permanent (indefinido)",
+        "temporary": "Fixed-term (temporal)"
+       },
+       "aliases": {
+        "permanent_(indefinido)": "permanent",
+        "fixed_term_(temporal)": "temporary"
+       },
        "default": "permanent",
        "description": "permanent (indefinido) or temporary (fixed-term)."
       },
@@ -635,6 +705,16 @@
         "spouseLowIncome",
         "singleParent"
        ],
+       "labels": {
+        "other": "Single, or married with a spouse earning over 1,500 €",
+        "spouseLowIncome": "Married, spouse earns 1,500 € a year or less",
+        "singleParent": "Single parent living alone with your children"
+       },
+       "aliases": {
+        "single,_or_married_with_a_spouse_earning_over_1,500_€": "other",
+        "married,_spouse_earns_1,500_€_a_year_or_less": "spouseLowIncome",
+        "single_parent_living_alone_with_your_children": "singleParent"
+       },
        "default": "other",
        "description": "Family situation for withholding."
       },
@@ -665,6 +745,16 @@
         "65to74",
         "75plus"
        ],
+       "labels": {
+        "under65": "Under 65",
+        "65to74": "65 to 74",
+        "75plus": "75 or over"
+       },
+       "aliases": {
+        "under_65": "under65",
+        "65_to_74": "65to74",
+        "75_or_over": "75plus"
+       },
        "default": "under65",
        "description": "Age band."
       }
@@ -727,6 +817,42 @@
         "sh",
         "th"
        ],
+       "labels": {
+        "bw": "Baden-Württemberg",
+        "by": "Bavaria (Bayern)",
+        "be": "Berlin",
+        "bb": "Brandenburg",
+        "hb": "Bremen",
+        "hh": "Hamburg",
+        "he": "Hesse (Hessen)",
+        "mv": "Mecklenburg-Western Pomerania",
+        "ni": "Lower Saxony (Niedersachsen)",
+        "nw": "North Rhine-Westphalia (NRW)",
+        "rp": "Rhineland-Palatinate",
+        "sl": "Saarland",
+        "sn": "Saxony (Sachsen)",
+        "st": "Saxony-Anhalt",
+        "sh": "Schleswig-Holstein",
+        "th": "Thuringia (Thüringen)"
+       },
+       "aliases": {
+        "baden_wurttemberg": "bw",
+        "bavaria_(bayern)": "by",
+        "berlin": "be",
+        "brandenburg": "bb",
+        "bremen": "hb",
+        "hamburg": "hh",
+        "hesse_(hessen)": "he",
+        "mecklenburg_western_pomerania": "mv",
+        "lower_saxony_(niedersachsen)": "ni",
+        "north_rhine_westphalia_(nrw)": "nw",
+        "rhineland_palatinate": "rp",
+        "saarland": "sl",
+        "saxony_(sachsen)": "sn",
+        "saxony_anhalt": "st",
+        "schleswig_holstein": "sh",
+        "thuringia_(thuringen)": "th"
+       },
        "default": "be",
        "description": "Federal state (Bundesland) code, e.g. by, be, nw: sets the church tax rate (8% or 9%) and Saxony's care split. Default be."
       },
@@ -742,6 +868,22 @@
         "5",
         "6"
        ],
+       "labels": {
+        "1": "I – single",
+        "2": "II – single parent",
+        "3": "III – married, higher earner",
+        "4": "IV – married, similar pay",
+        "5": "V – married, lower earner",
+        "6": "VI – second job"
+       },
+       "aliases": {
+        "i_–_single": "1",
+        "ii_–_single_parent": "2",
+        "iii_–_married,_higher_earner": "3",
+        "iv_–_married,_similar_pay": "4",
+        "v_–_married,_lower_earner": "5",
+        "vi_–_second_job": "6"
+       },
        "default": "1",
        "description": "Wage tax class (Steuerklasse) 1 to 6."
       },
@@ -872,6 +1014,112 @@
         "wi",
         "wy"
        ],
+       "labels": {
+        "al": "Alabama",
+        "ak": "Alaska",
+        "az": "Arizona",
+        "ar": "Arkansas",
+        "ca": "California",
+        "co": "Colorado",
+        "ct": "Connecticut",
+        "de": "Delaware",
+        "dc": "District of Columbia",
+        "fl": "Florida",
+        "ga": "Georgia",
+        "hi": "Hawaii",
+        "id": "Idaho",
+        "il": "Illinois",
+        "in": "Indiana",
+        "ia": "Iowa",
+        "ks": "Kansas",
+        "ky": "Kentucky",
+        "la": "Louisiana",
+        "me": "Maine",
+        "md": "Maryland",
+        "ma": "Massachusetts",
+        "mi": "Michigan",
+        "mn": "Minnesota",
+        "ms": "Mississippi",
+        "mo": "Missouri",
+        "mt": "Montana",
+        "ne": "Nebraska",
+        "nv": "Nevada",
+        "nh": "New Hampshire",
+        "nj": "New Jersey",
+        "nm": "New Mexico",
+        "ny": "New York",
+        "nc": "North Carolina",
+        "nd": "North Dakota",
+        "oh": "Ohio",
+        "ok": "Oklahoma",
+        "or": "Oregon",
+        "pa": "Pennsylvania",
+        "ri": "Rhode Island",
+        "sc": "South Carolina",
+        "sd": "South Dakota",
+        "tn": "Tennessee",
+        "tx": "Texas",
+        "ut": "Utah",
+        "vt": "Vermont",
+        "va": "Virginia",
+        "wa": "Washington",
+        "wv": "West Virginia",
+        "wi": "Wisconsin",
+        "wy": "Wyoming"
+       },
+       "aliases": {
+        "alabama": "al",
+        "alaska": "ak",
+        "arizona": "az",
+        "arkansas": "ar",
+        "california": "ca",
+        "colorado": "co",
+        "connecticut": "ct",
+        "delaware": "de",
+        "district_of_columbia": "dc",
+        "florida": "fl",
+        "georgia": "ga",
+        "hawaii": "hi",
+        "idaho": "id",
+        "illinois": "il",
+        "indiana": "in",
+        "iowa": "ia",
+        "kansas": "ks",
+        "kentucky": "ky",
+        "louisiana": "la",
+        "maine": "me",
+        "maryland": "md",
+        "massachusetts": "ma",
+        "michigan": "mi",
+        "minnesota": "mn",
+        "mississippi": "ms",
+        "missouri": "mo",
+        "montana": "mt",
+        "nebraska": "ne",
+        "nevada": "nv",
+        "new_hampshire": "nh",
+        "new_jersey": "nj",
+        "new_mexico": "nm",
+        "new_york": "ny",
+        "north_carolina": "nc",
+        "north_dakota": "nd",
+        "ohio": "oh",
+        "oklahoma": "ok",
+        "oregon": "or",
+        "pennsylvania": "pa",
+        "rhode_island": "ri",
+        "south_carolina": "sc",
+        "south_dakota": "sd",
+        "tennessee": "tn",
+        "texas": "tx",
+        "utah": "ut",
+        "vermont": "vt",
+        "virginia": "va",
+        "washington": "wa",
+        "west_virginia": "wv",
+        "wisconsin": "wi",
+        "wyoming": "wy"
+       },
        "description": "Two-letter state code (lowercase), e.g. ca, ny, tx. dc for Washington DC."
       },
       {
@@ -883,6 +1131,21 @@
         "mfj",
         "hoh"
        ],
+       "labels": {
+        "single": "Single",
+        "mfj": "Married",
+        "hoh": "Head of household"
+       },
+       "aliases": {
+        "married": "mfj",
+        "married_joint": "mfj",
+        "married_jointly": "mfj",
+        "married_filing_jointly": "mfj",
+        "joint": "mfj",
+        "head_of_household": "hoh",
+        "head_of_house": "hoh",
+        "household_head": "hoh"
+       },
        "default": "single",
        "description": "Form W-4 filing status."
       },
@@ -896,6 +1159,12 @@
         "semimonthly",
         "monthly"
        ],
+       "labels": {
+        "weekly": "Weekly",
+        "biweekly": "Biweekly",
+        "semimonthly": "Semimonthly",
+        "monthly": "Monthly"
+       },
        "default": "biweekly",
        "description": "Pay frequency used for the per-period figures in the calculator's output."
       },
@@ -981,6 +1250,14 @@
         "scotland",
         "wales"
        ],
+       "labels": {
+        "england": "England / NI",
+        "scotland": "Scotland",
+        "wales": "Wales"
+       },
+       "aliases": {
+        "england_/_ni": "england"
+       },
        "default": "england",
        "description": "Where the employee lives for Income Tax: england (England and Northern Ireland), scotland or wales."
       },
@@ -994,6 +1271,15 @@
         "fourWeekly",
         "monthly"
        ],
+       "labels": {
+        "weekly": "Weekly",
+        "fortnightly": "Fortnightly",
+        "fourWeekly": "4-weekly",
+        "monthly": "Monthly"
+       },
+       "aliases": {
+        "4_weekly": "fourWeekly"
+       },
        "default": "monthly",
        "description": "Pay frequency used for the per-period figures in the calculator's output."
       },
@@ -1016,6 +1302,16 @@
         "ras",
         "sacrifice"
        ],
+       "labels": {
+        "netpay": "Net pay (before tax)",
+        "ras": "Relief at source (after tax)",
+        "sacrifice": "Salary sacrifice"
+       },
+       "aliases": {
+        "net_pay_(before_tax)": "netpay",
+        "relief_at_source_(after_tax)": "ras",
+        "salary_sacrifice": "sacrifice"
+       },
        "default": "netpay",
        "description": "How the pension is paid: netpay, ras (relief at source) or sacrifice (salary sacrifice)."
       },
@@ -1030,6 +1326,19 @@
         "plan4",
         "plan5"
        ],
+       "labels": {
+        "none": "None",
+        "plan1": "Plan 1",
+        "plan2": "Plan 2",
+        "plan4": "Plan 4 (Scotland)",
+        "plan5": "Plan 5"
+       },
+       "aliases": {
+        "plan_1": "plan1",
+        "plan_2": "plan2",
+        "plan_4_(scotland)": "plan4",
+        "plan_5": "plan5"
+       },
        "default": "none",
        "description": "Student loan plan."
       },
@@ -1092,6 +1401,14 @@
         "plus",
         "package"
        ],
+       "labels": {
+        "plus": "Plus super",
+        "package": "Including super"
+       },
+       "aliases": {
+        "plus_super": "plus",
+        "including_super": "package"
+       },
        "default": "plus",
        "description": "plus = super paid on top of salary; package = salary includes super."
       },
@@ -1104,6 +1421,11 @@
         "fortnightly",
         "monthly"
        ],
+       "labels": {
+        "weekly": "Weekly",
+        "fortnightly": "Fortnightly",
+        "monthly": "Monthly"
+       },
        "default": "fortnightly",
        "description": "Pay frequency used for the per-period figures in the calculator's output."
       },
@@ -1116,6 +1438,16 @@
         "foreign",
         "whm"
        ],
+       "labels": {
+        "resident": "Australian resident",
+        "foreign": "Foreign resident",
+        "whm": "Working holiday maker (417/462 visa)"
+       },
+       "aliases": {
+        "australian_resident": "resident",
+        "foreign_resident": "foreign",
+        "working_holiday_maker_(417/462_visa)": "whm"
+       },
        "default": "resident",
        "description": "Tax residency: resident, foreign or whm (working holiday maker)."
       },
@@ -1196,6 +1528,15 @@
         "four-weekly",
         "monthly"
        ],
+       "labels": {
+        "weekly": "Weekly",
+        "fortnightly": "Fortnightly",
+        "four-weekly": "4-weekly",
+        "monthly": "Monthly"
+       },
+       "aliases": {
+        "4_weekly": "four-weekly"
+       },
        "default": "fortnightly",
        "description": "Pay frequency used for the per-period figures in the calculator's output."
       },
@@ -1212,6 +1553,24 @@
         "ST",
         "SA"
        ],
+       "labels": {
+        "M": "M — main job",
+        "ME": "ME — main job with IETC",
+        "SB": "SB — second job, total income up to $15,600",
+        "S": "S — second job, $15,601–$53,500",
+        "SH": "SH — second job, $53,501–$78,100",
+        "ST": "ST — second job, $78,101–$180,000",
+        "SA": "SA — second job, over $180,000"
+       },
+       "aliases": {
+        "m_—_main_job": "M",
+        "me_—_main_job_with_ietc": "ME",
+        "sb_—_second_job,_total_income_up_to_$15,600": "SB",
+        "s_—_second_job,_$15,601–$53,500": "S",
+        "sh_—_second_job,_$53,501–$78,100": "SH",
+        "st_—_second_job,_$78,101–$180,000": "ST",
+        "sa_—_second_job,_over_$180,000": "SA"
+       },
        "default": "M",
        "description": "Tax code: M, ME, or a secondary code."
       },
@@ -1235,6 +1594,24 @@
         "8",
         "10"
        ],
+       "labels": {
+        "0": "Not in KiwiSaver",
+        "3": "3% (temporary rate reduction)",
+        "4": "4%",
+        "6": "6%",
+        "8": "8%",
+        "10": "10%",
+        "3.5": "3.5% (default)"
+       },
+       "aliases": {
+        "not_in_kiwisaver": "0",
+        "3%_(temporary_rate_reduction)": "3",
+        "4%": "4",
+        "6%": "6",
+        "8%": "8",
+        "10%": "10",
+        "3_5%_(default)": "3.5"
+       },
        "default": "3.5",
        "description": "Employee KiwiSaver rate in percent (0 = not a member)."
       }
@@ -1294,6 +1671,36 @@
         "nu",
         "yt"
        ],
+       "labels": {
+        "on": "Ontario",
+        "qc": "Quebec",
+        "bc": "British Columbia",
+        "ab": "Alberta",
+        "mb": "Manitoba",
+        "nb": "New Brunswick",
+        "nl": "Newfoundland and Labrador",
+        "ns": "Nova Scotia",
+        "pe": "Prince Edward Island",
+        "sk": "Saskatchewan",
+        "nt": "Northwest Territories",
+        "nu": "Nunavut",
+        "yt": "Yukon"
+       },
+       "aliases": {
+        "ontario": "on",
+        "quebec": "qc",
+        "british_columbia": "bc",
+        "alberta": "ab",
+        "manitoba": "mb",
+        "new_brunswick": "nb",
+        "newfoundland_and_labrador": "nl",
+        "nova_scotia": "ns",
+        "prince_edward_island": "pe",
+        "saskatchewan": "sk",
+        "northwest_territories": "nt",
+        "nunavut": "nu",
+        "yukon": "yt"
+       },
        "description": "Province or territory code: on, qc, bc, ab, mb, nb, nl, ns, pe, sk, nt, nu or yt."
       },
       {
@@ -1306,6 +1713,15 @@
         "semimonthly",
         "monthly"
        ],
+       "labels": {
+        "weekly": "Weekly",
+        "biweekly": "Biweekly",
+        "semimonthly": "Semi-monthly",
+        "monthly": "Monthly"
+       },
+       "aliases": {
+        "semi_monthly": "semimonthly"
+       },
        "default": "biweekly",
        "description": "Pay frequency used for the per-period figures in the calculator's output."
       },
@@ -1375,6 +1791,18 @@
         "married-one",
         "married-two"
        ],
+       "labels": {
+        "single": "Single",
+        "single-parent": "Single parent",
+        "widowed": "Widowed (no children)",
+        "married-one": "Married, one income",
+        "married-two": "Married, two incomes"
+       },
+       "aliases": {
+        "widowed_(no_children)": "widowed",
+        "married,_one_income": "married-one",
+        "married,_two_incomes": "married-two"
+       },
        "default": "single",
        "description": "Tax status: single, single-parent, widowed, married-one (one income) or married-two (two incomes)."
       },
@@ -1411,6 +1839,25 @@
         "65-69",
         "70-plus"
        ],
+       "labels": {
+        "under-30": "Under 30",
+        "30-39": "30–39",
+        "40-49": "40–49",
+        "50-54": "50–54",
+        "55-59": "55–59",
+        "60-64": "60–64",
+        "65-69": "65–69",
+        "70-plus": "70 or over"
+       },
+       "aliases": {
+        "30–39": "30-39",
+        "40–49": "40-49",
+        "50–54": "50-54",
+        "55–59": "55-59",
+        "60–64": "60-64",
+        "65–69": "65-69",
+        "70_or_over": "70-plus"
+       },
        "default": "30-39",
        "description": "Age band (sets the pension relief limit and age credits)."
       },
@@ -1482,6 +1929,46 @@
         "ch",
         "none"
        ],
+       "labels": {
+        "ap": "Andhra Pradesh",
+        "as": "Assam",
+        "br": "Bihar",
+        "gj": "Gujarat",
+        "ka": "Karnataka",
+        "kl": "Kerala",
+        "mp": "Madhya Pradesh",
+        "mh": "Maharashtra",
+        "pb": "Punjab (State Development Tax)",
+        "tn": "Tamil Nadu (Chennai)",
+        "tg": "Telangana",
+        "wb": "West Bengal",
+        "od": "Odisha (no professional tax)",
+        "hr": "Haryana (no professional tax)",
+        "ga": "Goa (no professional tax)",
+        "dl": "Delhi (no professional tax)",
+        "ch": "Chandigarh (no professional tax)",
+        "none": "Other state without professional tax (Delhi, Haryana, UP…)"
+       },
+       "aliases": {
+        "andhra_pradesh": "ap",
+        "assam": "as",
+        "bihar": "br",
+        "gujarat": "gj",
+        "karnataka": "ka",
+        "kerala": "kl",
+        "madhya_pradesh": "mp",
+        "maharashtra": "mh",
+        "punjab_(state_development_tax)": "pb",
+        "tamil_nadu_(chennai)": "tn",
+        "telangana": "tg",
+        "west_bengal": "wb",
+        "odisha_(no_professional_tax)": "od",
+        "haryana_(no_professional_tax)": "hr",
+        "goa_(no_professional_tax)": "ga",
+        "delhi_(no_professional_tax)": "dl",
+        "chandigarh_(no_professional_tax)": "ch",
+        "other_state_without_professional_tax_(delhi,_haryana,_up_)": "none"
+       },
        "default": "mh",
        "description": "State for professional tax, e.g. mh, ka, tn (none = no professional tax)."
       },
@@ -1493,6 +1980,13 @@
         "new",
         "old"
        ],
+       "labels": {
+        "new": "New (default)",
+        "old": "Old"
+       },
+       "aliases": {
+        "new_(default)": "new"
+       },
        "default": "new",
        "description": "Income tax regime: new (default) or old."
       },
@@ -1505,6 +1999,16 @@
         "senior",
         "superSenior"
        ],
+       "labels": {
+        "below60": "Below 60",
+        "senior": "60 to 79",
+        "superSenior": "80 or over"
+       },
+       "aliases": {
+        "below_60": "below60",
+        "60_to_79": "senior",
+        "80_or_over": "superSenior"
+       },
        "default": "below60",
        "description": "Age group for the old regime slabs."
       },
@@ -1527,6 +2031,16 @@
         "full",
         "none"
        ],
+       "labels": {
+        "capped": "12% on basic up to ₹25,000 a month",
+        "full": "12% on full basic",
+        "none": "No PF deducted"
+       },
+       "aliases": {
+        "12%_on_basic_up_to_₹25,000_a_month": "capped",
+        "12%_on_full_basic": "full",
+        "no_pf_deducted": "none"
+       },
        "default": "capped",
        "description": "Provident fund: capped (on the wage ceiling), full (on all basic) or none."
       },
@@ -1541,6 +2055,1110 @@
     },
     "tax-tables": {
      "pageUrl": "https://calcbloc.com/india/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "japan",
+   "name": "Japan",
+   "currency": "JPY",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/japan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "south-korea",
+   "name": "South Korea",
+   "currency": "KRW",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/south-korea/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "mexico",
+   "name": "Mexico",
+   "currency": "MXN",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/mexico/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "brazil",
+   "name": "Brazil",
+   "currency": "BRL",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/brazil/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "chile",
+   "name": "Chile",
+   "currency": "CLP",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/chile/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "colombia",
+   "name": "Colombia",
+   "currency": "COP",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/colombia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "argentina",
+   "name": "Argentina",
+   "currency": "ARS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/argentina/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "costa-rica",
+   "name": "Costa Rica",
+   "currency": "CRC",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/costa-rica/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "saudi-arabia",
+   "name": "Saudi Arabia",
+   "currency": "SAR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/saudi-arabia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "qatar",
+   "name": "Qatar",
+   "currency": "QAR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/qatar/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "kuwait",
+   "name": "Kuwait",
+   "currency": "KWD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/kuwait/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "bahrain",
+   "name": "Bahrain",
+   "currency": "BHD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/bahrain/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "oman",
+   "name": "Oman",
+   "currency": "OMR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/oman/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "israel",
+   "name": "Israel",
+   "currency": "ILS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/israel/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "south-africa",
+   "name": "South Africa",
+   "currency": "ZAR",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/south-africa/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "indonesia",
+   "name": "Indonesia",
+   "currency": "IDR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/indonesia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "china",
+   "name": "China",
+   "currency": "CNY",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/china/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "malaysia",
+   "name": "Malaysia",
+   "currency": "MYR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/malaysia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "thailand",
+   "name": "Thailand",
+   "currency": "THB",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/thailand/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "vietnam",
+   "name": "Vietnam",
+   "currency": "VND",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/vietnam/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "philippines",
+   "name": "Philippines",
+   "currency": "PHP",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/philippines/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "pakistan",
+   "name": "Pakistan",
+   "currency": "PKR",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/pakistan/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "bangladesh",
+   "name": "Bangladesh",
+   "currency": "BDT",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/bangladesh/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "sri-lanka",
+   "name": "Sri Lanka",
+   "currency": "LKR",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/sri-lanka/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "nepal",
+   "name": "Nepal",
+   "currency": "NPR",
+   "current_year": "2083-84",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/nepal/tax-tables/2083-84"
+    }
+   }
+  },
+  {
+   "code": "jordan",
+   "name": "Jordan",
+   "currency": "JOD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/jordan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "tunisia",
+   "name": "Tunisia",
+   "currency": "TND",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/tunisia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "algeria",
+   "name": "Algeria",
+   "currency": "DZD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/algeria/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "paraguay",
+   "name": "Paraguay",
+   "currency": "PYG",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/paraguay/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "bolivia",
+   "name": "Bolivia",
+   "currency": "BOB",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/bolivia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "el-salvador",
+   "name": "El Salvador",
+   "currency": "USD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/el-salvador/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "honduras",
+   "name": "Honduras",
+   "currency": "HNL",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/honduras/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "jamaica",
+   "name": "Jamaica",
+   "currency": "JMD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/jamaica/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "trinidad-and-tobago",
+   "name": "Trinidad and Tobago",
+   "currency": "TTD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/trinidad-and-tobago/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "egypt",
+   "name": "Egypt",
+   "currency": "EGP",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/egypt/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "nigeria",
+   "name": "Nigeria",
+   "currency": "NGN",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/nigeria/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "kenya",
+   "name": "Kenya",
+   "currency": "KES",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/kenya/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "morocco",
+   "name": "Morocco",
+   "currency": "MAD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/morocco/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "ghana",
+   "name": "Ghana",
+   "currency": "GHS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/ghana/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "peru",
+   "name": "Peru",
+   "currency": "PEN",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/peru/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "uruguay",
+   "name": "Uruguay",
+   "currency": "UYU",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/uruguay/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "ecuador",
+   "name": "Ecuador",
+   "currency": "USD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/ecuador/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "panama",
+   "name": "Panama",
+   "currency": "USD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/panama/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "dominican-republic",
+   "name": "Dominican Republic",
+   "currency": "DOP",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/dominican-republic/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "guatemala",
+   "name": "Guatemala",
+   "currency": "GTQ",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/guatemala/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "kazakhstan",
+   "name": "Kazakhstan",
+   "currency": "KZT",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/kazakhstan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "georgia",
+   "name": "Georgia",
+   "currency": "GEL",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/georgia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "armenia",
+   "name": "Armenia",
+   "currency": "AMD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/armenia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "azerbaijan",
+   "name": "Azerbaijan",
+   "currency": "AZN",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/azerbaijan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "uzbekistan",
+   "name": "Uzbekistan",
+   "currency": "UZS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/uzbekistan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "russia",
+   "name": "Russia",
+   "currency": "RUB",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/russia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "tanzania",
+   "name": "Tanzania",
+   "currency": "TZS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/tanzania/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "uganda",
+   "name": "Uganda",
+   "currency": "UGX",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/uganda/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "rwanda",
+   "name": "Rwanda",
+   "currency": "RWF",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/rwanda/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "ethiopia",
+   "name": "Ethiopia",
+   "currency": "ETB",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/ethiopia/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "mauritius",
+   "name": "Mauritius",
+   "currency": "MUR",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/mauritius/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "botswana",
+   "name": "Botswana",
+   "currency": "BWP",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/botswana/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "montenegro",
+   "name": "Montenegro",
+   "currency": "EUR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/montenegro/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "north-macedonia",
+   "name": "North Macedonia",
+   "currency": "MKD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/north-macedonia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "albania",
+   "name": "Albania",
+   "currency": "ALL",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/albania/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "bosnia-and-herzegovina",
+   "name": "Bosnia and Herzegovina",
+   "currency": "BAM",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/bosnia-and-herzegovina/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "moldova",
+   "name": "Moldova",
+   "currency": "MDL",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/moldova/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "kosovo",
+   "name": "Kosovo",
+   "currency": "EUR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/kosovo/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "andorra",
+   "name": "Andorra",
+   "currency": "EUR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/andorra/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "monaco",
+   "name": "Monaco",
+   "currency": "EUR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/monaco/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "san-marino",
+   "name": "San Marino",
+   "currency": "EUR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/san-marino/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "hong-kong",
+   "name": "Hong Kong",
+   "currency": "HKD",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/hong-kong/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "taiwan",
+   "name": "Taiwan",
+   "currency": "TWD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/taiwan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "macao",
+   "name": "Macao",
+   "currency": "MOP",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/macao/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "cambodia",
+   "name": "Cambodia",
+   "currency": "KHR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/cambodia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "brunei",
+   "name": "Brunei",
+   "currency": "BND",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/brunei/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "cote-divoire",
+   "name": "Côte d’Ivoire",
+   "currency": "XOF",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/cote-divoire/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "senegal",
+   "name": "Senegal",
+   "currency": "XOF",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/senegal/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "cameroon",
+   "name": "Cameroon",
+   "currency": "XAF",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/cameroon/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "zambia",
+   "name": "Zambia",
+   "currency": "ZMW",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/zambia/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "zimbabwe",
+   "name": "Zimbabwe",
+   "currency": "ZWG",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/zimbabwe/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "namibia",
+   "name": "Namibia",
+   "currency": "NAD",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/namibia/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "bahamas",
+   "name": "Bahamas",
+   "currency": "BSD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/bahamas/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "barbados",
+   "name": "Barbados",
+   "currency": "BBD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/barbados/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "belize",
+   "name": "Belize",
+   "currency": "BZD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/belize/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "guyana",
+   "name": "Guyana",
+   "currency": "GYD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/guyana/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "suriname",
+   "name": "Suriname",
+   "currency": "SRD",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/suriname/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "haiti",
+   "name": "Haiti",
+   "currency": "HTG",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/haiti/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "kyrgyzstan",
+   "name": "Kyrgyzstan",
+   "currency": "KGS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/kyrgyzstan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "tajikistan",
+   "name": "Tajikistan",
+   "currency": "TJS",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/tajikistan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "maldives",
+   "name": "Maldives",
+   "currency": "MVR",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/maldives/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "bhutan",
+   "name": "Bhutan",
+   "currency": "BTN",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/bhutan/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "myanmar",
+   "name": "Myanmar",
+   "currency": "MMK",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/myanmar/tax-tables/2026-27"
+    }
+   }
+  },
+  {
+   "code": "madagascar",
+   "name": "Madagascar",
+   "currency": "MGA",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/madagascar/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "dr-congo",
+   "name": "DR Congo",
+   "currency": "CDF",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/dr-congo/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "congo",
+   "name": "Republic of the Congo",
+   "currency": "XAF",
+   "current_year": "2026",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/congo/tax-tables/2026"
+    }
+   }
+  },
+  {
+   "code": "malawi",
+   "name": "Malawi",
+   "currency": "MWK",
+   "current_year": "2026-27",
+   "tables_only": true,
+   "endpoints": {
+    "tax-tables": {
+     "pageUrl": "https://calcbloc.com/malawi/tax-tables/2026-27"
     }
    }
   }
