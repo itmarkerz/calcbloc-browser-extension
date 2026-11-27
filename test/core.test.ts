@@ -43,6 +43,25 @@ describe("country data", () => {
     expect(list).toHaveLength(1);
     expect(list[0].taxTablesUrl).toBe("https://calcbloc.com/uk/tax-tables");
   });
+  it("API 1.10 snapshot: 217 countries; Denmark, Estonia and Poland have take-home estimates with their options", () => {
+    expect(BUNDLED_COUNTRIES).toHaveLength(217);
+    expect(BUNDLED_COUNTRIES.filter((c) => c.netSalary)).toHaveLength(15);
+    const dk = findCountry(BUNDLED_COUNTRIES, "denmark")!;
+    const pl = findCountry(BUNDLED_COUNTRIES, "poland")!;
+    const ee = findCountry(BUNDLED_COUNTRIES, "estonia")!;
+    expect(dk.netSalary?.params.map((p) => p.name)).toEqual(["municipality", "church", "atp_hours"]);
+    expect(ee.netSalary?.params.map((p) => p.name)).toEqual(["funded_pension", "pension_age"]);
+    expect(pl.netSalary?.params.map((p) => p.name)).toEqual(["accident_rate_pct", "commuter"]);
+    expect(dk.netSalary?.region).toBeUndefined();
+    expect(findCountry(BUNDLED_COUNTRIES, "fiji")?.netSalary).toBeNull();
+    // Defaults are left out of the request; other valid values are sent.
+    expect(settingsParams(dk, S({ params: { municipality: "average", church: true, atp_hours: "9" } }))).toEqual({ church: true });
+    expect(settingsParams(pl, S({ params: { accident_rate_pct: 2.5, commuter: false } }))).toEqual({ accident_rate_pct: 2.5 });
+    expect(calculatorLink(dk, { salary: 600000, municipality: "101", church: true })).toBe(
+      "https://calcbloc.com/denmark/denmark-take-home-pay-calculator?salary=600000&municipality=101&church=1",
+    );
+    expect(calculatorLink(ee, { salary: 30000, funded_pension: "none" })).toBe("https://calcbloc.com/estonia/estonia-take-home-pay-calculator?salary=30000&funded_pension=none");
+  });
   it("every calculator in the snapshot has a pre-fill map whose salary key exists", () => {
     for (const c of BUNDLED_COUNTRIES.filter((x) => x.netSalary)) {
       const path = new URL(c.netSalary!.calculatorUrl).pathname;

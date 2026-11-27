@@ -44,6 +44,10 @@ export const PREFILL: Record<string, QueryMap> = {
     salary: "salary", holiday_allowance: "hol", pension_pct: "pens", expat_ruling: "ruling", under_30_masters: "u30",
   },
   "/singapore/singapore-take-home-pay-calculator": { salary: "salary", status: "status", age: "age" },
+  // API 1.10: the shared take-home engine's calculators read each input under its API parameter name.
+  "/denmark/denmark-take-home-pay-calculator": { salary: "salary", municipality: "municipality", church: "church", atp_hours: "atp_hours" },
+  "/estonia/estonia-take-home-pay-calculator": { salary: "salary", funded_pension: "funded_pension", pension_age: "pension_age" },
+  "/poland/poland-take-home-pay-calculator": { salary: "salary", accident_rate_pct: "accident_rate_pct", commuter: "commuter" },
 };
 
 const ALLOWED_ORIGIN = "https://calcbloc.com";

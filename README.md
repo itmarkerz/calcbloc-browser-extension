@@ -19,7 +19,7 @@ No tracking, no analytics, no browsing data collected. See [PRIVACY.md](PRIVACY.
 
 ### Countries with take-home estimates
 
-United States (50 states and DC), United Kingdom, Canada, Australia, New Zealand, Ireland, Germany, France, Spain, the Netherlands, India and Singapore. The list comes from [`/api/v1/countries`](https://calcbloc.com/developers?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss): a snapshot ships with the extension and is refreshed from the API at most once a week, so new countries appear without an update.
+United States (50 states and DC), United Kingdom, Canada, Australia, New Zealand, Ireland, Germany, France, Spain, the Netherlands, India, Singapore, and since CalcBloc API 1.10 Denmark, Estonia and Poland. The list comes from [`/api/v1/countries`](https://calcbloc.com/developers?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss): a snapshot ships with the extension and is refreshed from the API at most once a week, so new countries appear without an update.
 
 | Country | Calculator the badge links to |
 |---|---|
@@ -35,6 +35,9 @@ United States (50 states and DC), United Kingdom, Canada, Australia, New Zealand
 | Netherlands | [Netherlands net salary calculator](https://calcbloc.com/netherlands/netherlands-net-salary-calculator?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) |
 | India | [CTC to in-hand salary calculator](https://calcbloc.com/india/ctc-to-in-hand-salary-calculator?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) |
 | Singapore | [Singapore take-home pay calculator](https://calcbloc.com/singapore/singapore-take-home-pay-calculator?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) |
+| Denmark | [Denmark take-home pay calculator](https://calcbloc.com/denmark/denmark-take-home-pay-calculator?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) |
+| Estonia | [Estonia take-home pay calculator](https://calcbloc.com/estonia/estonia-take-home-pay-calculator?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) |
+| Poland | [Poland take-home pay calculator](https://calcbloc.com/poland/poland-take-home-pay-calculator?utm_source=calcbloc-browser-extension&utm_medium=readme&utm_campaign=itmarkerz-oss) |
 
 ### Supported job sites
 
